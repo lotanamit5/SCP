@@ -45,7 +45,7 @@ class LinearDelta(BaseDelta):
 
         # 2. Identify points to move
         # Condition: Currently negative (d > 0) AND within budget (d <= cost)
-        mask = (d >= 0) & (d <= self.cost_weight) # Shape: (n_batch, 1)
+        mask = (d >= 0) & (d <= 1 / self.cost_weight) # Shape: (n_batch, 1)
         mask_idx = mask.view(-1)                 # Shape: (n_batch,) for indexing
 
         # 3. Initialize output as copy of input

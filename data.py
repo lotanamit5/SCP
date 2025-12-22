@@ -13,8 +13,6 @@ def create_dataloaders(X, y, test_size=0.2, val_size=0.1,
         X_train, y_train, test_size=val_size, random_state=random_seed
     )
     
-    print(f"Train samples: {len(X_train)}, Validation samples: {len(X_val)}, Test samples: {len(X_test)}")
-
     X_train = torch.tensor(X_train, dtype=torch.float32)
     y_train = torch.tensor(y_train, dtype=torch.float32).view(-1, 1)
     X_val = torch.tensor(X_val, dtype=torch.float32)
@@ -35,7 +33,7 @@ def create_dataloaders(X, y, test_size=0.2, val_size=0.1,
     return train_dl, val_dl, test_dl
 
 
-def generate_student_data(n_samples: int = 2000, seed: int = 42) -> pd.DataFrame:
+def generate_student_data(n_samples: int = 2000, seed: int = 0) -> pd.DataFrame:
     """
     Generates a synthetic dataset of students with correlated features
     and a correlated outcome.
@@ -117,7 +115,7 @@ def generate_student_data(n_samples: int = 2000, seed: int = 42) -> pd.DataFrame
     df['SAT'] = df['SAT'].clip(200, 800)
     df['GPA'] = df['GPA'].clip(0, 100)
 
-    df['SAT'] = (df['SAT'] - 200) / (600/2)
-    df['HIGH'] = (df['HIGH'] - 0) / (100/2)
+    df['SAT'] = (df['SAT'] - 200) / 600
+    df['HIGH'] = (df['HIGH'] - 0) / 100
 
     return df
