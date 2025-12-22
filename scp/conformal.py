@@ -1,8 +1,8 @@
 import torch
 import numpy as np
 from torch.utils.data import DataLoader
-from delta import BaseDelta
-from model import LinearModel
+from .delta import BaseDelta
+from .model import LinearModel
 
 class SplitConformalPrediction:
     """

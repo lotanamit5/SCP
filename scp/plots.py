@@ -2,7 +2,7 @@ import torch
 import numpy as np
 import matplotlib.pyplot as plt
 
-from model import LinearModel
+from .model import LinearModel
 
 def plot_decision_boundary(model, delta, test_dl):
     Xs, ys = [], []

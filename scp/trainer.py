@@ -6,8 +6,8 @@ import tempfile
 from collections import defaultdict
 from torch.utils.data import DataLoader
 
-from delta import BaseDelta
-from model import LinearModel
+from .delta import BaseDelta
+from .model import LinearModel
 
 class StrategicTrainer:
     def __init__(self,
